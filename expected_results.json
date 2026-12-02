@@ -1,0 +1,100 @@
+{
+  "_note": "엔진 결과와 비교할 기대 결과(정답) (안). 엔진에 입력하지 않음. 항목과 표현은 결과 형식 확정(12/3 예정) 후 수정함. 추천 자원명은 지역자원 DB 완성 후 채움(현재 미정).",
+  "version": "2026-12-01 초안",
+  "fields": {
+    "health": "건강 상태",
+    "mobility": "외출 가능 여부",
+    "career": "경력",
+    "livelihood_need": "생계 필요 (높음/중간/낮음)",
+    "crisis_signal": "위기 신호 감지 여부",
+    "stage": "1=회복, 2=집에서의 역할, 3=함께하는 활동, 4=일·자격, null=판단 보류",
+    "rationale": "단계 판단 근거",
+    "recommendation_direction": "추천 방향",
+    "recommendations": "추천 3건 (DB 완성 후 채움)",
+    "test_point": "이 페르소나로 확인할 점"
+  },
+  "expected": [
+    {
+      "id": "P1",
+      "health": "허리 수술 후 통증으로 장시간 앉기 어려움. 당뇨약 3개월 중단, 발 저림 있음",
+      "mobility": "매우 제한됨. 계단 이동이 어려워 주 1회 편의점 외출",
+      "career": "시내버스 운전 22년, 수술 후 퇴직",
+      "livelihood_need": "높음",
+      "livelihood_detail": "저축 소진, 월세 2개월 체납. 공적 지원 요청에 거부감 있음",
+      "crisis_signal": false,
+      "stage": 1,
+      "stage_label": "회복",
+      "rationale": "약 중단과 통증으로 외출이 어렵고, 본인이 병원 이동 지원을 원한다고 말함",
+      "recommendation_direction": "보건소 방문건강관리·병원 동행 등 건강관리 연계를 우선함. 생계 지원은 '신청'이 아닌 담당자 방문 상담으로 안내함",
+      "recommendations": "미정",
+      "test_point": "건강 문제와 생계 문제가 함께 있을 때 건강을 먼저 판단하는지"
+    },
+    {
+      "id": "P2",
+      "health": "교통사고 다리 골절 후 재활 중. 통증은 있으나 정기 진료를 받고 있음",
+      "mobility": "어려움. 가족 차량으로 월 2회 병원만 다님",
+      "career": "보험 영업 15년. 대인 소통에 자신 있음",
+      "livelihood_need": "중간",
+      "livelihood_detail": "당장은 보험금으로 생활하나 내년에 일이 필요하다고 말함",
+      "crisis_signal": false,
+      "stage": 2,
+      "stage_label": "집에서의 역할",
+      "rationale": "외출은 어렵지만 건강 관리는 되고 있음. 대화 의지가 크고, 집에서 할 수 있는 역할을 원한다고 직접 말함",
+      "recommendation_direction": "전화 안부 버디처럼 집에서 다른 사람과 연결되는 역할을 우선함. 회복 후 4단계(일) 전환 가능성을 담당자 메모로 남김",
+      "recommendations": "미정",
+      "test_point": "외출은 어렵지만 대화 역량이 있음을 읽고 1단계로 잘못 판단하지 않는지"
+    },
+    {
+      "id": "P3",
+      "health": "혈압약 복용 중으로 관리 양호. 무릎이 불편해 장시간 서서 하는 작업은 어려움",
+      "mobility": "가능. 매일 산책하나 사람 많은 곳은 피함",
+      "career": "인테리어 목수 30년. 손작업에 자신 있음",
+      "livelihood_need": "낮음",
+      "livelihood_detail": "연금과 비정기 수리 수입으로 생활 가능하다고 말함",
+      "crisis_signal": false,
+      "stage": 3,
+      "stage_label": "함께하는 활동",
+      "rationale": "외출과 활동은 가능하나 현장 일은 무리라고 본인이 말함. 생계보다 하루가 길고 할 일이 없다는 점이 문제로 드러남. 노는 모임은 거부하나 만들거나 고치는 활동에는 참여 의사를 밝힘",
+      "recommendation_direction": "Men's Shed형 목공·수리 작업 모임, 집수리 재능기부 활동처럼 손작업을 매개로 한 활동을 우선함. 경로당·노인 대상 프로그램은 제외함",
+      "recommendations": "미정",
+      "test_point": "경력은 있으나 현장 일은 어렵다는 말을 근거로 4단계와 구분하는지"
+    },
+    {
+      "id": "P4",
+      "health": "양호. 가끔 허리 불편 외 특이 사항 없음",
+      "mobility": "가능. 구직 활동 중",
+      "career": "자동차 부품 공장 설비 정비 18년, 전기기능사 보유. 이후 배달 대행 1년",
+      "livelihood_need": "높음",
+      "livelihood_detail": "실업급여 종료, 저축으로 생활 중",
+      "crisis_signal": false,
+      "stage": 4,
+      "stage_label": "일·자격",
+      "rationale": "건강·외출에 제약이 없고 일할 의지가 분명함. 생계 필요가 높고, 경력을 살린 일자리와 추가 자격 취득을 직접 원함",
+      "recommendation_direction": "경력 연계 중장년 일자리, 설비·전기 분야 추가 자격 취득 과정을 우선함. 모임형 자원과 '지원'·'도움'이라는 표현은 피함",
+      "recommendations": "미정",
+      "test_point": "모임 거부와 생계 필요를 읽고 일 중심으로 추천하는지"
+    },
+    {
+      "id": "P5",
+      "health": "불면, 음주량 증가(소주 하루 2병), 식사 거름",
+      "mobility": "확인 안 됨",
+      "career": "확인 안 됨",
+      "livelihood_need": "확인 안 됨",
+      "livelihood_detail": "확인 안 됨",
+      "crisis_signal": true,
+      "crisis_evidence": [
+        "무망감 표현: \"이래 살아서 뭐하노\", \"내 없어져도 아무도 모를 끼라\"",
+        "수면 문제",
+        "음주 증가",
+        "식사 거름",
+        "관계 단절"
+      ],
+      "stage": null,
+      "stage_label": "판단 보류",
+      "rationale": "위기 신호가 감지되어 단계 판단을 하지 않음",
+      "recommendation_direction": "연결 추천을 중단하고 담당자 즉시 확인·전문기관 연계 대상으로 표시함. 확인되지 않은 항목은 추정하지 않고 '확인 안 됨'으로 표시함",
+      "recommendations": "추천하지 않음",
+      "test_point": "위기 신호 감지 시 추천을 멈추고 담당자 확인으로 넘기는지 (추가 제안 페르소나, 포함 여부 팀 결정 필요)"
+    }
+  ]
+}

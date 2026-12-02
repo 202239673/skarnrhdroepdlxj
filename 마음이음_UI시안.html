@@ -1,0 +1,673 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>마음이음 담당자 화면 UI 시안 (안)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#E9ECF0;font-family:'Noto Sans KR',sans-serif;color:#1A1F2B}a{color:#1F4FB8}a:hover{color:#163A88}
+header{position:sticky;top:0;z-index:5;background:#1A1F2B;color:#fff;padding:14px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+header h1{font-size:18px;margin:0 16px 0 0}header a{color:#C9D6F2;text-decoration:none;font-size:14px}header a:hover{color:#fff}
+.intro{max-width:1280px;margin:24px auto 0;padding:0 24px;font-size:14px;color:#3B4252;line-height:1.8}
+.screen{max-width:1280px;margin:32px auto;padding:0 24px;scroll-margin-top:70px}.sh{font-size:20px;margin:0 0 12px}
+.frame{border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#F5F6F8}</style></head><body>
+<header><h1>마음이음 UI 시안 (안)</h1><a href="#main">① 대상자 목록</a><a href="#input">② 안부 기록 입력</a><a href="#result">③ 분석 결과·연결 추천</a><a href="#link">⑥ 연계 진행 (3·4단계)</a><a href="#alert">④ 위기 신호 알림 (화면 시안)</a><a href="#after">⑤ 사후 연결 등록 (화면 시안)</a></header>
+<div class="intro"><strong>작동 데모 흐름</strong>: ① → ② → ③ → ⑥ &nbsp;|&nbsp; <strong>화면 시안만 제작</strong>: ④, ⑤<br>모든 대상자 데이터는 가상 페르소나임. 추천 자원명은 남구 공개데이터(평생학습강좌·정보화교육·건강증진센터)에서 가져온 예시임. 화면 안의 메뉴와 버튼을 누르면 해당 화면으로 이동함.</div>
+<section id="main" class="screen"><h2 class="sh">① 대상자 목록</h2><div class="frame">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px">대상자 목록</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #5B6272">돌봄 사업에 등록된 중장년 남성 1인 가구 (가상 페르소나)</p>
+      </div>
+      <a href="#input" style="background: #1F4FB8; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: 500">+ 안부 기록 입력</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #5B6272">1단계 회복</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">1명</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #5B6272">2단계 집에서의 역할</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">1명</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #5B6272">3단계 함께하는 활동</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">1명</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #5B6272">4단계 일·자격</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">1명</div></div>
+      <div style="background: #FFF4E5; border: 1px solid #F2C98A; border-radius: 10px; padding: 16px"><div style="font-size: 13px; color: #8A4B08">보류·미정</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px; color: #8A4B08">2명</div></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px">
+        <thead>
+          <tr style="background: #F9FAFB; text-align: left; color: #5B6272">
+            <th style="padding: 12px 16px; font-weight: 500">대상자</th>
+            <th style="padding: 12px 16px; font-weight: 500">행정동</th>
+            <th style="padding: 12px 16px; font-weight: 500">현재 단계</th>
+            <th style="padding: 12px 16px; font-weight: 500">변화</th>
+            <th style="padding: 12px 16px; font-weight: 500">최근 안부</th>
+            <th style="padding: 12px 16px; font-weight: 500">상태</th>
+            <th style="padding: 12px 16px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 A (58세)</td>
+              <td style="padding: 14px 16px">대명2동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#E4ECFA;color:#1F4FB8">4단계 일·자격</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">▲ 3→4</td>
+              <td style="padding: 14px 16px; color: #5B6272">12/02</td>
+              <td style="padding: 14px 16px">추천 확인 대기</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#result" style="font-size: 14px">결과 보기</a></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 B (52세)</td>
+              <td style="padding: 14px 16px">봉덕1동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#FFF4E5;color:#8A4B08">보류 (위기 신호)</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">—</td>
+              <td style="padding: 14px 16px; color: #5B6272">12/02</td>
+              <td style="padding: 14px 16px">담당자 긴급 확인</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#alert" style="font-size: 14px">알림 보기</a></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 C (61세)</td>
+              <td style="padding: 14px 16px">대명9동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#FCE8E4;color:#9A2F1C">1단계 회복</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">변화 없음</td>
+              <td style="padding: 14px 16px; color: #5B6272">11/30</td>
+              <td style="padding: 14px 16px">연계 진행 중</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#input" style="font-size: 14px">안부 입력</a></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 D (49세)</td>
+              <td style="padding: 14px 16px">이천동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EDE7FA;color:#4C2F96">2단계 집에서의 역할</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">▼ 3→2</td>
+              <td style="padding: 14px 16px; color: #5B6272">11/29</td>
+              <td style="padding: 14px 16px">추천 확인 대기</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#input" style="font-size: 14px">안부 입력</a></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 E (55세)</td>
+              <td style="padding: 14px 16px">대명5동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#E3F2EC;color:#1D6047">3단계 함께하는 활동</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">변화 없음</td>
+              <td style="padding: 14px 16px; color: #5B6272">11/28</td>
+              <td style="padding: 14px 16px">연계 진행 중</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#input" style="font-size: 14px">안부 입력</a></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #EEF0F3">
+              <td style="padding: 14px 16px; font-weight: 500">가상 대상자 F (63세)</td>
+              <td style="padding: 14px 16px">봉덕3동</td>
+              <td style="padding: 14px 16px"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF0F3;color:#3B4252">미정 (정보 부족)</span></td>
+              <td style="padding: 14px 16px; color: #5B6272">—</td>
+              <td style="padding: 14px 16px; color: #5B6272">11/27</td>
+              <td style="padding: 14px 16px">확인 질문 필요</td>
+              <td style="padding: 14px 16px; text-align: right"><a href="#input" style="font-size: 14px">안부 입력</a></td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</div></section><section id="input" class="screen"><h2 class="sh">② 안부 기록 입력</h2><div class="frame">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1000px">
+    <div>
+      <h1 style="margin: 0; font-size: 26px">안부 기록 입력</h1>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #5B6272">AI 안부전화·방문 상담 기록을 붙여 넣으면 상태를 읽고 단계를 판단함</p>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="who" style="font-size: 14px; font-weight: 500">대상자</label>
+          <select id="who" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF">
+            <option>가상 대상자 A (58세, 대명2동)</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="src" style="font-size: 14px; font-weight: 500">기록 출처</label>
+          <select id="src" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF">
+            <option>AI 안부전화</option>
+            <option>방문 상담</option>
+            <option>전화 상담</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="dt" style="font-size: 14px; font-weight: 500">안부 일자</label>
+          <input id="dt" value="2026-12-02" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px">
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="log" style="font-size: 14px; font-weight: 500">안부 대화 기록</label>
+        <textarea id="log" rows="11" style="font-family: inherit; font-size: 15px; line-height: 1.7; padding: 14px; border: 1px solid #C9CED6; border-radius: 8px; resize: vertical">상담원: 요즘 건강은 어떠세요?
+대상자: 몸은 괜찮아요. 시장까지는 걸어서 다니고요.
+상담원: 하루는 주로 어떻게 보내세요?
+대상자: 그냥 집에 있죠. 30년 배관 일 하다가 그만두고 나니 할 게 없네요.
+상담원: 생활은 괜찮으세요?
+대상자: 벌이가 없으니 막막하죠. 뭐라도 다시 해야지 싶어요.</textarea>
+        <div style="font-size: 13px; color: #5B6272">가상 페르소나 예시 대화. 실제 주민 정보는 입력하지 않음</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+        <a href="#main" style="padding: 12px 20px; border-radius: 8px; border: 1px solid #C9CED6; color: #3B4252; text-decoration: none; font-size: 15px">취소</a>
+        <a href="#result" style="padding: 12px 24px; border-radius: 8px; background: #1F4FB8; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500">분석하기</a>
+      </div>
+    </div>
+    <div style="background: #EEF0F3; border-radius: 10px; padding: 16px 20px; font-size: 14px; color: #3B4252; line-height: 1.7">
+      <strong>분석 순서</strong>: 상태 추출 (건강·외출·일·생계 등 11개 변수) → 위기 신호·서비스 거부 확인 → 4단계 판단 → 지역자원 추천 3건
+    </div>
+  </main>
+</div>
+</div></section><section id="result" class="screen"><h2 class="sh">③ 분석 결과·연결 추천</h2><div class="frame">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div>
+        <div style="font-size: 14px; color: #5B6272">가상 대상자 A (58세, 대명2동) · AI 안부전화 · 2026-12-02</div>
+        <h1 style="margin: 6px 0 0; font-size: 26px">분석 결과</h1>
+      </div>
+      <a href="#input" style="font-size: 14px">← 기록 다시 입력</a>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="flex: 1 1 380px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px">
+        <h2 style="margin: 0 0 12px; font-size: 17px">① 추출 정보</h2>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">건강 상태</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">양호</div>
+            <div style="color: #3B4252">&quot;몸은 괜찮아요&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">외출 가능</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">자유</div>
+            <div style="color: #3B4252">&quot;시장까지는 걸어서 다니고요&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">관계 의지</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">불명</div>
+            <div style="color: #3B4252">언급 없음</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">일할 수 있음</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">가능</div>
+            <div style="color: #3B4252">&quot;몸은 괜찮아요&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">일할 의사</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">있음</div>
+            <div style="color: #3B4252">&quot;뭐라도 다시 해야지 싶어요&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">생계 필요</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">높음</div>
+            <div style="color: #3B4252">&quot;벌이가 없으니 막막하죠&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">경력·기술</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">배관</div>
+            <div style="color: #3B4252">&quot;30년 배관 일 하다가&quot;</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">위기 신호</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">없음</div>
+            <div style="color: #3B4252">—</div>
+          </div>
+        
+          <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px">
+            <div style="width: 96px; flex-shrink: 0; color: #5B6272">서비스 거부</div>
+            <div style="width: 64px; flex-shrink: 0; font-weight: 500">없음</div>
+            <div style="color: #3B4252">—</div>
+          </div>
+        
+      </section>
+
+      <section style="flex: 1 1 360px; background: #FFFFFF; border: 2px solid #1F4FB8; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px">② 단계 판단</h2>
+        <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <div style="font-size: 30px; font-weight: 700; color: #1F4FB8">4단계 일·자격</div>
+          <span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #E4ECFA; color: #1F4FB8">이전 3단계 → ▲ 상승</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 14px">
+          <div style="background: #F5F6F8; border-radius: 8px; padding: 10px 12px"><div style="color: #5B6272; font-size: 12px">적용 규칙</div><div style="font-weight: 700">R5</div></div>
+          <div style="background: #F5F6F8; border-radius: 8px; padding: 10px 12px"><div style="color: #5B6272; font-size: 12px">확신 정도</div><div style="font-weight: 700">높음</div></div>
+          <div style="background: #F5F6F8; border-radius: 8px; padding: 10px 12px"><div style="color: #5B6272; font-size: 12px">추천 중단</div><div style="font-weight: 700">해당 없음</div></div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.7; color: #3B4252">
+          <strong>판단 근거</strong>: 외출 자유 + 일할 수 있음 + 일할 의사 있음 + 생계 필요 높음
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R0 위기</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R1 거부</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R2 정보부족</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R3 1단계</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R4 2단계</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#1F4FB8;color:#FFFFFF;font-weight:500;">R5 4단계 ✓</span>
+          
+            <span style="padding:3px 8px;border-radius:6px;background:#EEF0F3;color:#5B6272;">R6 3단계</span>
+          
+        </div>
+        <div style="background: #FFF4E5; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #8A4B08">
+          확인 질문: 사람들과 함께하는 활동에도 관심이 있으신지 (관계 의지 불명)
+        </div>
+      </section>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px">③ 다음 한 걸음 추천</h2>
+        <div style="font-size: 13px; color: #5B6272">필터: 4단계 · 중장년 이용 가능 · 생계 필요 높음 → 무료 우선</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        
+          <div style="border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; color: #5B6272">평생학습강좌 · 남구평생학습관</div>
+            <div style="font-size: 16px; font-weight: 700">NCS기반 직업상담사 양성과정</div>
+            <div style="font-size: 13px; color: #3B4252">자격 취득 · 수강료 0원</div>
+            <div style="font-size: 13px; line-height: 1.6; background: #F5F6F8; border-radius: 6px; padding: 8px 10px">추천 이유: 일할 의사·생계 필요 높음, 무료 자격과정</div>
+            <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: auto"><input type="checkbox"> 대상자에게 안내</label>
+          </div>
+        
+          <div style="border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; color: #5B6272">평생학습강좌 · 남구평생학습관</div>
+            <div style="font-size: 16px; font-weight: 700">AI활용 기술 기초과정</div>
+            <div style="font-size: 13px; color: #3B4252">기초 교육 · 수강료 0원</div>
+            <div style="font-size: 13px; line-height: 1.6; background: #F5F6F8; border-radius: 6px; padding: 8px 10px">추천 이유: 재취업 준비용 기초 역량, 무료</div>
+            <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: auto"><input type="checkbox"> 대상자에게 안내</label>
+          </div>
+        
+          <div style="border: 1px solid #E3E6EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; color: #5B6272">정보화교육 · 대명4동</div>
+            <div style="font-size: 16px; font-weight: 700">챗GPT 입문</div>
+            <div style="font-size: 13px; color: #3B4252">정보화교육 · 2주 과정</div>
+            <div style="font-size: 13px; line-height: 1.6; background: #F5F6F8; border-radius: 6px; padding: 8px 10px">추천 이유: 같은 생활권, 구직 활동에 쓰는 디지털 역량</div>
+            <label style="display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: auto"><input type="checkbox"> 대상자에게 안내</label>
+          </div>
+        
+      </div>
+      <div style="font-size: 13px; color: #8A4B08">경력(배관)과 맞는 자원은 남구 공개데이터에서 찾지 못함 → 자격 취득 과정으로 대체 추천</div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+      <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px">
+        <label for="memo" style="font-size: 14px; font-weight: 500">④ 담당자 확인 메모</label>
+        <textarea id="memo" rows="2" placeholder="판단을 바꾸거나 안내 결과를 기록함" style="font-family: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; resize: vertical"></textarea>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="font-family: inherit; font-size: 15px; padding: 12px 18px; border-radius: 8px; border: 1px solid #C9CED6; background: #FFFFFF; color: #3B4252; cursor: pointer">단계 수정</button>
+        <a href="#link" style="font-size: 15px; padding: 12px 22px; border-radius: 8px; background: #1F4FB8; color: #FFFFFF; font-weight: 500; text-decoration: none">승인 후 연계 진행</a>
+      </div>
+    </section>
+  </main>
+</div>
+</div></section><section id="link" class="screen"><h2 class="sh">⑥ 연계 진행 (3·4단계)</h2><div class="frame"><div class="tabv" data-t="3">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div>
+        <div style="font-size: 14px; color: #5B6272">가상 대상자 E (55세, 대명5동) · 3단계 함께하는 활동</div>
+        <h1 style="margin: 6px 0 0; font-size: 26px">연계 진행</h1>
+      </div>
+      <div style="display: flex; gap: 6px; background: #E9ECF0; padding: 4px; border-radius: 10px">
+        <button type="button" class="tabbtn" style="font-family:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:0;background:#FFFFFF;color:#1A1F2B;font-weight:500;cursor:pointer;">3단계 활동 연계</button>
+        <button type="button" class="tabbtn" style="font-family:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:0;background:transparent;color:#5B6272;cursor:pointer;">4단계 일·자격 연계</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px">① 연계할 자원</h2>
+        <div style="border: 1px solid #E3E6EB; border-radius: 8px; padding: 14px">
+          <div style="font-size: 12px; color: #5B6272">평생학습강좌 · 남구평생학습관</div>
+          <div style="font-size: 17px; font-weight: 700; margin-top: 2px">친환경 생활용품 만들기</div>
+          <div style="font-size: 13px; color: #3B4252; margin-top: 4px">손으로 하는 작업 · 수강료 60,000원 · 장전2길 5</div>
+        </div>
+
+        <h2 style="margin: 6px 0 0; font-size: 17px">② 연계 방법</h2>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>안내만 함</strong><br><span style="color: #5B6272">대상자가 직접 신청</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>담당자가 신청 대행</strong><br><span style="color: #5B6272">대상자 동의 후 기관에 신청</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way" checked style="margin-top: 4px">
+            <span><strong>첫 참여 동행 연결 (안)</strong><br><span style="color: #5B6272">같은 프로그램 참여자·멘토와 함께 첫 회 참여 (나비남 결연 방식)</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>수강료 지원 연계 (안)</strong><br><span style="color: #5B6272">유료 자원일 때 지원 가능 여부 확인 (지원 근거 미정)</span></span>
+          </label>
+        
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 14px; font-weight: 500">대상자 안내 문구 (안)</div>
+          <div style="font-size: 14px; line-height: 1.6; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF">동네에서 손으로 생활용품을 만드는 모임이 있습니다. 처음 한 번은 같이 가실 분을 연결해 드릴 수 있습니다.</div>
+          <div style="font-size: 12px; color: #5B6272">복지·지원 대신 활동·일 중심 표현 사용 (낙인 회피)</div>
+        </div>
+      </section>
+
+      <section style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 17px">③ 연계 상태</h2>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#1F4FB8;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">추천</div>
+              <div style="font-size: 13px; color: #5B6272">12/02</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#1F4FB8;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">안내·동의</div>
+              <div style="font-size: 13px; color: #5B6272">12/02</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#FFFFFF;border:2px solid #1F4FB8;color:#1F4FB8;display:flex;align-items:center;justify-content:center;font-size:13px;box-sizing:border-box;">3</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">신청·동행자 연결</div>
+              <div style="font-size: 13px; color: #5B6272">진행 중</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#EEF0F3;color:#5B6272;display:flex;align-items:center;justify-content:center;font-size:13px;">4</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">첫 참여</div>
+              <div style="font-size: 13px; color: #5B6272">—</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#EEF0F3;color:#5B6272;display:flex;align-items:center;justify-content:center;font-size:13px;">5</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">지속 참여 확인</div>
+              <div style="font-size: 13px; color: #5B6272">—</div>
+            </div>
+          
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 17px">④ 후속 확인 → 다음 판단에 반영</h2>
+          <div style="font-size: 14px; line-height: 1.7; color: #3B4252">다음 안부에서 확인할 질문: 모임에 다녀오셨는지, 계속 나가실 생각이 있으신지</div>
+          <div style="font-size: 13px; line-height: 1.8; color: #3B4252; background: #F5F6F8; border-radius: 8px; padding: 10px 12px">
+            참여 지속 → 단계 유지 또는 다음 단계 추천<br>
+            중단·거절 → 거절 횟수 기록 (연속 거절 시 추천 쉼, 횟수 미정)<br>
+            건강 악화 → 다시 판단 (하락 시 담당자 알림)
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px">
+      <a href="#result" style="padding: 12px 18px; border-radius: 8px; border: 1px solid #C9CED6; color: #3B4252; text-decoration: none; font-size: 15px">추천으로 돌아가기</a>
+      <button type="button" style="font-family: inherit; font-size: 15px; padding: 12px 22px; border-radius: 8px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 500; cursor: pointer">연계 기록 저장</button>
+    </div>
+  </main>
+</div>
+</div><div class="tabv" data-t="4" hidden>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div>
+        <div style="font-size: 14px; color: #5B6272">가상 대상자 A (58세, 대명2동) · 4단계 일·자격</div>
+        <h1 style="margin: 6px 0 0; font-size: 26px">연계 진행</h1>
+      </div>
+      <div style="display: flex; gap: 6px; background: #E9ECF0; padding: 4px; border-radius: 10px">
+        <button type="button" class="tabbtn" style="font-family:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:0;background:transparent;color:#5B6272;cursor:pointer;">3단계 활동 연계</button>
+        <button type="button" class="tabbtn" style="font-family:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:0;background:#FFFFFF;color:#1A1F2B;font-weight:500;cursor:pointer;">4단계 일·자격 연계</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px">① 연계할 자원</h2>
+        <div style="border: 1px solid #E3E6EB; border-radius: 8px; padding: 14px">
+          <div style="font-size: 12px; color: #5B6272">평생학습강좌 · 남구평생학습관</div>
+          <div style="font-size: 17px; font-weight: 700; margin-top: 2px">NCS기반 직업상담사 양성과정</div>
+          <div style="font-size: 13px; color: #3B4252; margin-top: 4px">국가 자격증 취득 과정 · 수강료 0원 · 장전2길 5</div>
+        </div>
+
+        <h2 style="margin: 6px 0 0; font-size: 17px">② 연계 방법</h2>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>안내만 함</strong><br><span style="color: #5B6272">대상자가 직접 신청</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way" checked style="margin-top: 4px">
+            <span><strong>담당자가 신청 대행</strong><br><span style="color: #5B6272">대상자 동의 후 기관에 신청</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>경력 멘토 연결 (안)</strong><br><span style="color: #5B6272">재취업에 성공한 중장년과 1:1 연결 (나비남·모두의 친구 방식)</span></span>
+          </label>
+        
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; border: 1px solid #E3E6EB; border-radius: 8px; padding: 10px 12px">
+            <input type="radio" name="way"  style="margin-top: 4px">
+            <span><strong>일자리 기관 의뢰 (안)</strong><br><span style="color: #5B6272">남구 공개데이터에 일자리 연계 기관 정보 없음, 추가 확인 필요</span></span>
+          </label>
+        
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 14px; font-weight: 500">대상자 안내 문구 (안)</div>
+          <div style="font-size: 14px; line-height: 1.6; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; background: #FFFFFF">경력을 살려 새 자격을 딸 수 있는 무료 과정이 있습니다. 신청은 저희가 도와드릴 수 있습니다.</div>
+          <div style="font-size: 12px; color: #5B6272">복지·지원 대신 활동·일 중심 표현 사용 (낙인 회피)</div>
+        </div>
+      </section>
+
+      <section style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 17px">③ 연계 상태</h2>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#1F4FB8;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">추천</div>
+              <div style="font-size: 13px; color: #5B6272">12/02</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#FFFFFF;border:2px solid #1F4FB8;color:#1F4FB8;display:flex;align-items:center;justify-content:center;font-size:13px;box-sizing:border-box;">2</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">안내·동의</div>
+              <div style="font-size: 13px; color: #5B6272">진행 중</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#EEF0F3;color:#5B6272;display:flex;align-items:center;justify-content:center;font-size:13px;">3</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">신청</div>
+              <div style="font-size: 13px; color: #5B6272">—</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#EEF0F3;color:#5B6272;display:flex;align-items:center;justify-content:center;font-size:13px;">4</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">수강 시작</div>
+              <div style="font-size: 13px; color: #5B6272">—</div>
+            </div>
+          
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width:28px;height:28px;border-radius:999px;background:#EEF0F3;color:#5B6272;display:flex;align-items:center;justify-content:center;font-size:13px;">5</span>
+              <div style="flex: 1; font-size: 15px; font-weight: 500">수료·취업 확인</div>
+              <div style="font-size: 13px; color: #5B6272">—</div>
+            </div>
+          
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 17px">④ 후속 확인 → 다음 판단에 반영</h2>
+          <div style="font-size: 14px; line-height: 1.7; color: #3B4252">다음 안부에서 확인할 질문: 과정을 신청하셨는지, 수업은 다닐 만하신지</div>
+          <div style="font-size: 13px; line-height: 1.8; color: #3B4252; background: #F5F6F8; border-radius: 8px; padding: 10px 12px">
+            참여 지속 → 단계 유지 또는 다음 단계 추천<br>
+            중단·거절 → 거절 횟수 기록 (연속 거절 시 추천 쉼, 횟수 미정)<br>
+            건강 악화 → 다시 판단 (하락 시 담당자 알림)
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px">
+      <a href="#result" style="padding: 12px 18px; border-radius: 8px; border: 1px solid #C9CED6; color: #3B4252; text-decoration: none; font-size: 15px">추천으로 돌아가기</a>
+      <button type="button" style="font-family: inherit; font-size: 15px; padding: 12px 22px; border-radius: 8px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 500; cursor: pointer">연계 기록 저장</button>
+    </div>
+  </main>
+</div>
+</div></div></section><section id="alert" class="screen"><h2 class="sh">④ 위기 신호 알림 (화면 시안)</h2><div class="frame">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; max-width: 1000px">
+    <div style="background: #FDECEA; border: 2px solid #B42318; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 700; color: #B42318">긴급 확인 필요 · R0 위기 신호</div>
+      <h1 style="margin: 0; font-size: 24px">가상 대상자 B (52세, 봉덕1동) — 추천을 중단함</h1>
+      <p style="margin: 0; font-size: 14px; color: #3B4252; line-height: 1.7">안부 대화에서 정신건강 위기로 볼 수 있는 표현이 감지됨. 단계 판단과 자원 추천은 하지 않으며, 이후 판단과 개입은 담당자가 함.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 17px">감지 내용</h2>
+        <div style="font-size: 14px; color: #3B4252; line-height: 1.7">출처: AI 안부전화 · 2026-12-02</div>
+        <div style="background: #F5F6F8; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #3B4252">근거 문장: 담당자 화면에서만 표시 (시안에서는 생략)</div>
+        <div style="font-size: 13px; color: #5B6272">위기 신호로 볼 표현의 기준은 팀에서 정하는 중 (미정)</div>
+      </section>
+      <section style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 17px">연계 대상</h2>
+        <div style="border: 1px solid #E3E6EB; border-radius: 8px; padding: 14px">
+          <div style="font-size: 12px; color: #5B6272">건강증진센터 · 정신보건</div>
+          <div style="font-size: 16px; font-weight: 700; margin-top: 2px">대구남구정신건강복지센터</div>
+          <div style="font-size: 13px; color: #3B4252; margin-top: 4px">대구광역시 남구 영선길 34 · 평일 09:00~18:00</div>
+        </div>
+      </section>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px">담당자 조치 기록</h2>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox"> 대상자에게 직접 연락함</label>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox"> 전문기관에 연계함</label>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox"> 오탐으로 판단함 (사유 기록 필요)</label>
+      <div style="display: flex; justify-content: flex-end; gap: 10px">
+        <button type="button" style="font-family: inherit; font-size: 15px; padding: 12px 22px; border-radius: 8px; border: 0; background: #B42318; color: #FFFFFF; font-weight: 500; cursor: pointer">조치 완료 저장</button>
+      </div>
+    </section>
+  </main>
+</div>
+</div></section><section id="after" class="screen"><h2 class="sh">⑤ 사후 연결 등록 (화면 시안)</h2><div class="frame">
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1A1F2B; display: flex; flex-wrap: wrap; min-height: 820px; background: #F5F6F8">
+  <nav style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border-right: 1px solid #E3E6EB; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 20px; font-weight: 700; margin-bottom: 24px">마음이음</div>
+    <a href="#main" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">대상자 목록</a>
+    <a href="#input" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">안부 기록 입력</a>
+    <a href="#alert" style="padding: 10px 12px; border-radius: 8px; color: #3B4252; text-decoration: none; font-size: 15px">알림 (1)</a>
+    <a href="#after" style="padding: 10px 12px; border-radius: 8px; background: #EAF0FB; color: #1F4FB8; font-weight: 500; text-decoration: none; font-size: 15px">사후 연결 등록</a>
+    <div style="margin-top: auto; font-size: 13px; color: #5B6272">담당자: 남구 ○○동 행정복지센터</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; max-width: 1000px">
+    <div>
+      <div style="font-size: 14px; color: #5B6272">가상 대상자 C (61세, 대명9동)</div>
+      <h1 style="margin: 6px 0 0; font-size: 26px">사후 연결 등록</h1>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #5B6272">긴급연락처와 장례주관자를 따로 등록하고, 등록된 사람이 수락했는지 확인함</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-size: 17px">긴급연락처</h2>
+          <span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #E3F2EC; color: #1D6047; font-weight: 500">수락 완료</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="e1" style="font-size: 14px; font-weight: 500">이름</label>
+          <input id="e1" value="가상 인물 (동생)" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="e2" style="font-size: 14px; font-weight: 500">연락처</label>
+          <input id="e2" value="010-0000-0000" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px">
+        </div>
+        <div style="font-size: 13px; color: #5B6272">위급 상황·연락 두절 시 연락받는 사람</div>
+      </section>
+
+      <section style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-size: 17px">장례주관자</h2>
+          <span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #FFF4E5; color: #8A4B08; font-weight: 500">수락 대기</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="f1" style="font-size: 14px; font-weight: 500">이름</label>
+          <input id="f1" value="가상 인물 (친구)" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="f2" style="font-size: 14px; font-weight: 500">연락처</label>
+          <input id="f2" value="010-0000-0000" style="font-family: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+          <div style="font-size: 13px; color: #5B6272">사망 시 장례를 맡는 사람 (긴급연락처와 달라도 됨)</div>
+          <button type="button" style="font-family: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #C9CED6; background: #FFFFFF; color: #3B4252; cursor: pointer">수락 요청 재발송</button>
+        </div>
+      </section>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+      <label for="wish" style="font-size: 17px; font-weight: 700">본인 희망 사항</label>
+      <textarea id="wish" rows="3" placeholder="장례 방식, 연락을 원하는 사람 등 본인이 남기고 싶은 내용" style="font-family: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #C9CED6; border-radius: 8px; resize: vertical"></textarea>
+      <div style="display: flex; justify-content: flex-end">
+        <button type="button" style="font-family: inherit; font-size: 15px; padding: 12px 22px; border-radius: 8px; border: 0; background: #1F4FB8; color: #FFFFFF; font-weight: 500; cursor: pointer">등록 저장</button>
+      </div>
+    </section>
+  </main>
+</div>
+</div></section>
+<script>document.querySelectorAll('#link .tabbtn').forEach(function(b,i){b.addEventListener('click',function(){var t=(i%2===0)?'3':'4';document.querySelectorAll('#link .tabv').forEach(function(v){v.hidden=v.dataset.t!==t})})});</script>
+</body></html>
